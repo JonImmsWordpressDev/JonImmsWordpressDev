@@ -2,7 +2,7 @@
 
 Full-stack engineer building **AI solutions** and **scalable web architecture**. 18 years in, I focus on systems that ship and keep working: agentic workflows, automation, and high-performance web platforms.
 
-Based in Omaha, NE, where I work as a **[WordPress developer in Omaha](https://jonimms.com/wordpress-developer-omaha/)** (originally from Newcastle upon Tyne, UK).
+Based in Omaha, NE, where I work as a **[Full stack developer in Omaha](https://jonimms.com/wordpress-developer-omaha/)** (originally from Newcastle upon Tyne, UK).
 
 ## What I'm building
 
