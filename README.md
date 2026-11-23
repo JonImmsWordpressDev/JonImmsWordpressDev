@@ -1,48 +1,51 @@
 # Hi, I'm Jon
 
-Full-stack engineer building **AI solutions** and **scalable web architecture**. 18 years in, I focus on systems that ship and keep working: agentic workflows, automation, and high-performance web platforms.
+**Full stack developer and AI engineer.** I build web software end to end, and AI agents that do real work: they plan, write code, review each other and open pull requests, with a human signing off on what ships.
 
-Based in Omaha, NE, where I work as a **[Full stack developer in Omaha](https://jonimms.com/wordpress-developer-omaha/)** (originally from Newcastle upon Tyne, UK).
+18 years in. Web developer at Buildertrend by day, freelance through **[jonimms.com](https://jonimms.com/)**. Based in Omaha, NE, originally from Newcastle upon Tyne, UK.
 
-## What I'm building
+## Running right now
 
-- **AI agent systems:** Multi-agent setups on Claude Code that handle research, auditing, and business operations
-- **AI search visibility:** GEO/AEO tooling, llms.txt, and AI crawler strategy for modern SEO
-- **Workflow automation:** Tools that turn repetitive dev and marketing work into minutes, not hours
-- **WordPress platforms:** Custom Gutenberg blocks, FSE/block themes, and plugins built for scale and premium distribution
+While I sleep, an agent I built is working through my GitHub issues across all my repos. It picks a one-line issue, builds the fix or feature, runs the tests and opens a draft PR. I merged the first six PRs it opened. When I merge, GitHub deploys to the live site.
 
-## Stack
-
-**AI & Automation:** Claude Code, Claude API, MCP, agentic workflows
-**Frontend:** React, JavaScript (ES6+), SCSS, Gutenberg / FSE
-**Backend:** PHP, WordPress, REST APIs, Node.js
-**Focus areas:** Architecture, performance optimization, technical SEO
+It runs on capacity I already pay for: a pacer on my Mac watches my Claude usage, stays out of my way during work hours, and spends what would otherwise go unused.
 
 ## Featured projects
 
-| Project | What it does | More |
+| Project | What it is | Try it |
 | --- | --- | --- |
-| [claude-dashboard](https://github.com/JonImmsWordpressDev/claude-dashboard) | Claude Mission Control: a local, read-only dashboard for every Claude Code session. Who needs you, what it costs, when you hit your limit. | [Project page](https://jonimms.com/claude-dashboard/) |
-| [stratawp-seo](https://github.com/JonImmsWordpressDev/stratawp-seo) | Four SEO products in one free WordPress plugin, including an AI content engine that runs on your own API key (Claude, GPT, Gemini, and more). | [Launch post](https://jonimms.com/stratawp-seo/) |
-| [ai-prompt-builder](https://github.com/JonImmsWordpressDev/ai-prompt-builder) | Describe what you want in plain English and get a prompt worth pasting into Claude or ChatGPT. | |
-| [strataWP](https://github.com/JonImmsWordpressDev/strataWP) | A next-generation WordPress theme framework built on modern development practices. | |
+| **Spare capacity** | A scheduled Claude Code agent that turns unused AI quota into reviewed pull requests. Asks before guessing, never merges, never deploys on its own. | [How it started](https://www.linkedin.com/in/jonimms/recent-activity/all/) |
+| **The meeting room** | Nine Claude Code agents (COO, CTO, CFO, product, marketing, sales, SEO and more) pitch ideas, push back on each other and vote. I get notes and next steps. About $0.30 a meeting. | [Write-up](https://jonimms.com/blog/ai-agent-meeting-room/) |
+| **The Gaffer** | One AI project manager. I describe the outcome; it splits the work, hires the right agent for each task, runs three at once across Claude and Codex, and only interrupts me for decisions. | Private |
+| [charla-spanish](https://github.com/JonImmsWordpressDev/charla-spanish) | A Spanish learning app with lessons, listening, speaking practice and an AI conversation tutor that sticks to the words you've learned. One HTML file. | [Live app](https://jonimmswordpressdev.github.io/charla-spanish/) |
+| [claude-dashboard](https://github.com/JonImmsWordpressDev/claude-dashboard) | Claude Mission Control: one local page for every Claude Code session. Who needs you, what it costs, when you hit your limit. Featured on The Next New Thing podcast. | [Project page](https://jonimms.com/claude-dashboard/) |
+| [stratawp-seo](https://github.com/JonImmsWordpressDev/stratawp-seo) | A free WordPress SEO plugin with technical audits, schema and an AI content engine that runs on your own API key (Claude, GPT, Gemini and more). | [Launch post](https://jonimms.com/stratawp-seo/) |
+| [ai-prompt-builder](https://github.com/JonImmsWordpressDev/ai-prompt-builder) | Plain English in, a prompt worth pasting out. No account, no API key, no network calls. | |
+| [strataWP](https://github.com/JonImmsWordpressDev/strataWP) | An open-source block theme framework on Vite, TypeScript and SCSS. It runs my own site and client projects. | |
+
+## How I work
+
+AI does a lot of the typing. I do the architecture, the review and the vetoing. Every agent I run has guardrails: what it may touch, what it must ask about, and a human gate before anything reaches users.
+
+## Stack
+
+**AI & agents:** Claude Code, Claude API, MCP, multi-agent orchestration, scheduled cloud agents
+**Frontend:** React, TypeScript, JavaScript, SCSS, Gutenberg / FSE
+**Backend:** PHP, WordPress, Node.js, REST APIs
+**Quality:** Playwright, automated review agents, CI deploys
 
 ## Recent writing
 
-- [WordPress AI Integration in 7.0+: Real Examples, Requirements, and Mistakes to Avoid](https://jonimms.com/blog/wordpress-ai-integration-7-0-examples/)
+- [I Built a Meeting Room for My AI Agents. Now They Argue About My Business.](https://jonimms.com/blog/ai-agent-meeting-room/)
+- [WordPress AI Integration: Real Examples, Requirements, and Mistakes to Avoid](https://jonimms.com/blog/wordpress-ai-integration-7-0-examples/)
 - [Claude Code Dashboard: Every Session, Cost, and Stuck Agent on One Local Page](https://jonimms.com/blog/claude-code-dashboard/)
-- [Building Gutenberg Blocks with Claude Code: A Production Workflow](https://jonimms.com/blog/claude-code-gutenberg-blocks-production-workflow/)
-- [Custom REST API Endpoints That Don't Leak Data](https://jonimms.com/blog/wordpress-rest-api-custom-endpoint-production-routes/)
-- [Advanced Query Loop Block Patterns](https://jonimms.com/blog/wordpress-query-loop-block-advanced-patterns/)
+- [Claude Code for Web Development: Terminal, Browser, or Desktop App?](https://jonimms.com/blog/claude-code-terminal-browser-desktop-web-development/)
+- [Bare HTML comments in block patterns become Classic blocks](https://jonimms.com/blog/bare-html-comments-block-patterns/)
 
-More on AI and automation in the [Automation & AI archive](https://jonimms.com/blog/category/automation-ai/), or browse [all posts](https://jonimms.com/blog/).
+More in the [Automation & AI archive](https://jonimms.com/blog/category/automation-ai/), or browse [all posts](https://jonimms.com/blog/).
 
 ## Work with me
 
-Open to AI integration, architecture consulting, and select builds:
-
-- [Custom WordPress development](https://jonimms.com/services/custom-wordpress-development/)
-- [WordPress site rescue](https://jonimms.com/services/wordpress-rescue/)
-- [WordPress care plans](https://jonimms.com/services/wordpress-care-plans/)
+Open to AI integration, agent systems, architecture consulting and select builds. Also: [custom WordPress development](https://jonimms.com/services/custom-wordpress-development/), [site rescues](https://jonimms.com/services/wordpress-rescue/) and [care plans](https://jonimms.com/services/wordpress-care-plans/).
 
 [See my work](https://jonimms.com/work/) · [Start a project](https://jonimms.com/contact/) · [LinkedIn](https://www.linkedin.com/in/jonimms/)
