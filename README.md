@@ -18,10 +18,10 @@ It runs on capacity I already pay for: a pacer on my Mac watches my Claude usage
 | **The meeting room** | Nine Claude Code agents (COO, CTO, CFO, product, marketing, sales, SEO and more) pitch ideas, push back on each other and vote. I get notes and next steps. About $0.30 a meeting. | [Write-up](https://jonimms.com/blog/ai-agent-meeting-room/) |
 | **The Gaffer** | One AI project manager. I describe the outcome; it splits the work, hires the right agent for each task, runs three at once across Claude and Codex, and only interrupts me for decisions. | Private |
 | [charla-spanish](https://github.com/JonImmsWordpressDev/charla-spanish) | A Spanish learning app with lessons, listening, speaking practice and an AI conversation tutor that sticks to the words you've learned. One HTML file. | [Live app](https://jonimmswordpressdev.github.io/charla-spanish/) |
-| [claude-dashboard](https://github.com/JonImmsWordpressDev/claude-dashboard) | Claude Mission Control: one local page for every Claude Code session. Who needs you, what it costs, when you hit your limit. Featured on The Next New Thing podcast. | [Project page](https://jonimms.com/claude-dashboard/) |
-| [stratawp-seo](https://github.com/JonImmsWordpressDev/stratawp-seo) | A free WordPress SEO plugin with technical audits, schema and an AI content engine that runs on your own API key (Claude, GPT, Gemini and more). | [Launch post](https://jonimms.com/stratawp-seo/) |
+| [claude-dashboard](https://github.com/JonImmsWordpressDev/claude-dashboard) | Claude Mission Control: one local page for every Claude Code session. Who needs you, what it costs, when you hit your limit. Installs with Homebrew. Featured on The Next New Thing podcast. | [Project page](https://jonimms.com/claude-dashboard/) |
+| [stratawp-seo](https://github.com/JonImmsWordpressDev/stratawp-seo) | A free WordPress SEO plugin: an AI content engine on your own API key (Claude, GPT, Gemini, Grok), a full technical SEO suite, an AEO layer that tracks whether AI answer engines cite you, and automation with budget caps. | [stratawpseo.com](https://stratawpseo.com/) · [Launch post](https://jonimms.com/stratawp-seo/) |
 | [ai-prompt-builder](https://github.com/JonImmsWordpressDev/ai-prompt-builder) | Plain English in, a prompt worth pasting out. No account, no API key, no network calls. | |
-| [strataWP](https://github.com/JonImmsWordpressDev/strataWP) | An open-source block theme framework on Vite, TypeScript and SCSS. It runs my own site and client projects. | |
+| [strataWP](https://github.com/JonImmsWordpressDev/strataWP) | An open-source block theme framework on Vite, TypeScript and SCSS. It runs my own site and client projects. | [The story](https://jonimms.com/blog/stratawp-theme-framework-story/) |
 
 ## How I work
 
@@ -36,6 +36,7 @@ AI does a lot of the typing. I do the architecture, the review and the vetoing. 
 
 ## Recent writing
 
+- [My WordPress deploys took 10 minutes. So I built StrataWP.](https://jonimms.com/blog/stratawp-theme-framework-story/)
 - [I Built a Meeting Room for My AI Agents. Now They Argue About My Business.](https://jonimms.com/blog/ai-agent-meeting-room/)
 - [WordPress AI Integration: Real Examples, Requirements, and Mistakes to Avoid](https://jonimms.com/blog/wordpress-ai-integration-7-0-examples/)
 - [Claude Code Dashboard: Every Session, Cost, and Stuck Agent on One Local Page](https://jonimms.com/blog/claude-code-dashboard/)
