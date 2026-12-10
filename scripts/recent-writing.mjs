@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// Rewrites the "Recent writing" list in README.md from the jonimms.com feed.
+// Only the lines between the recent-writing markers change. If the feed fails
+// or has no posts, the README is left as it is.
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const FEED_URL = process.env.FEED_URL || 'https://jonimms.com/feed/';
+const COUNT = 6;
+const START = '<!-- recent-writing:start -->';
+const END = '<!-- recent-writing:end -->';
+const README = fileURLToPath(new URL('../README.md', import.meta.url));
+
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+export function decodeEntities(text) {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) => {
+    if (code[0] === '#') {
+      const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : match;
+    }
+    return NAMED[code.toLowerCase()] ?? match;
+  });
+}
+
+function tag(xml, name) {
+  const m = xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
+  if (!m) return '';
+  const raw = m[1].trim();
+  const cdata = raw.match(/^<!\[CDATA\[([\s\S]*)\]\]>$/);
+  return (cdata ? cdata[1] : decodeEntities(raw)).trim();
+}
+
+export function parseFeed(xml) {
+  const items = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
+  return items
+    .map((item) => ({ title: decodeEntities(tag(item, 'title')), link: tag(item, 'link') }))
+    .filter((post) => post.title && /^https:\/\//.test(post.link));
+}
+
+// Brackets in a title would end the Markdown link text early.
+const escapeTitle = (title) => title.replace(/([[\]\\])/g, '\\$1');
+
+export function renderList(posts) {
+  return posts.map((post) => `- [${escapeTitle(post.title)}](${post.link})`).join('\n');
+}
+
+export function replaceBlock(readme, list) {
+  const start = readme.indexOf(START);
+  const end = readme.indexOf(END);
+  if (start === -1 || end === -1 || end < start) throw new Error('recent-writing markers not found in README.md');
+  return `${readme.slice(0, start + START.length)}\n${list}\n${readme.slice(end)}`;
+}
+
+// Shows up as an annotation on the workflow run, so a silent no-op is still visible.
+function warn(message) {
+  console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : message);
+}
+
+async function main() {
+  let xml;
+  try {
+    const res = await fetch(FEED_URL, { headers: { 'user-agent': 'recent-writing-sync' } });
+    xml = await res.text();
+    // The host answers some clients with a 202 bot-check page instead of the feed.
+    if (res.status !== 200) throw new Error(`HTTP ${res.status}${xml.includes('sgcaptcha') ? ', bot check page' : ''}`);
+  } catch (err) {
+    warn(`Feed unavailable (${err.message}), README left unchanged.`);
+    return;
+  }
+  const posts = parseFeed(xml).slice(0, COUNT);
+  if (posts.length === 0) {
+    warn('Feed has no posts, README left unchanged.');
+    return;
+  }
+  const readme = await readFile(README, 'utf8');
+  const next = replaceBlock(readme, renderList(posts));
+  if (next === readme) {
+    console.log('Recent writing is already up to date.');
+    return;
+  }
+  await writeFile(README, next);
+  console.log(`Recent writing updated with ${posts.length} posts.`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });
+}
