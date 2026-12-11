@@ -39,10 +39,10 @@ AI does a lot of the typing. I do the architecture, the review and the vetoing. 
 <!-- recent-writing:start -->
 - [My WordPress deploys took 10 minutes. So I built StrataWP.](https://jonimms.com/blog/stratawp-theme-framework-story/)
 - [I Built a Meeting Room for My AI Agents. Now They Argue About My Business.](https://jonimms.com/blog/ai-agent-meeting-room/)
+- [Bare HTML comments in block patterns become Classic blocks](https://jonimms.com/blog/bare-html-comments-block-patterns/)
 - [WordPress AI Integration: Real Examples, Requirements, and Mistakes to Avoid](https://jonimms.com/blog/wordpress-ai-integration-7-0-examples/)
 - [Claude Code Dashboard: Every Session, Cost, and Stuck Agent on One Local Page](https://jonimms.com/blog/claude-code-dashboard/)
 - [Claude Code for Web Development: Terminal, Browser, or Desktop App?](https://jonimms.com/blog/claude-code-terminal-browser-desktop-web-development/)
-- [Bare HTML comments in block patterns become Classic blocks](https://jonimms.com/blog/bare-html-comments-block-patterns/)
 <!-- recent-writing:end -->
 
 More in the [Automation & AI archive](https://jonimms.com/blog/category/automation-ai/), or browse [all posts](https://jonimms.com/blog/).
