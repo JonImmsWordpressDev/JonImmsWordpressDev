@@ -6,7 +6,7 @@
 
 ## Running right now
 
-While I sleep, an agent I built is working through my GitHub issues across all my repos. It picks a one-line issue, builds the fix or feature, runs the tests and opens a draft PR. I merged the first six PRs it opened. When I merge, GitHub deploys to the live site.
+While I sleep, an agent I built is working through my GitHub issues across all my repos. It picks a one-line issue, builds the fix or feature, runs the tests and opens a draft PR. As of December 2026 I've merged 119 of its PRs in my public repos, for example [a headless option for `create-stratawp`](https://github.com/JonImmsWordpressDev/strataWP/pull/93) and [a fix for SQL comments breaking database restores](https://github.com/JonImmsWordpressDev/strataWP/pull/92). When I merge, GitHub deploys to the live site.
 
 It runs on capacity I already pay for: a pacer on my Mac watches my Claude usage, stays out of my way during work hours, and spends what would otherwise go unused.
 
