@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: recent-writing
@@ -26,10 +25,7 @@ jobs:
       - name: Rebuild the list from the jonimms.com feed
         run: node scripts/recent-writing.mjs
 
-      - name: Open a PR when the list changed
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: recent-writing/update
+      - name: Commit the list when it changed
         run: |
           if git diff --quiet README.md; then
             echo "No change."
@@ -37,14 +33,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
-          git commit -am "Update Recent writing from the jonimms.com feed"
-          git push --force origin "$BRANCH"
-          open=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
-          if [ "$open" = "0" ]; then
-            gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
-              --title "Update Recent writing" \
-              --body "The newest posts from https://jonimms.com/feed/ differ from the Recent writing list in README.md. Merge to update the profile."
-          else
-            echo "PR already open, branch updated."
-          fi
+          git commit -m "Update Recent writing from the jonimms.com feed" README.md
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
