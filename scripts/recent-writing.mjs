@@ -28,18 +28,23 @@ function tag(xml, name) {
   if (!m) return '';
   const raw = m[1].trim();
   const cdata = raw.match(/^<!\[CDATA\[([\s\S]*)\]\]>$/);
-  return (cdata ? cdata[1] : decodeEntities(raw)).trim();
+  // Decode exactly once: a second pass would turn a literal "&amp;" into "&".
+  return decodeEntities(cdata ? cdata[1] : raw).trim();
 }
 
 export function parseFeed(xml) {
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
   return items
-    .map((item) => ({ title: decodeEntities(tag(item, 'title')), link: tag(item, 'link') }))
+    .map((item) => ({ title: tag(item, 'title'), link: tag(item, 'link') }))
     .filter((post) => post.title && /^https:\/\//.test(post.link));
 }
 
-// Brackets in a title would end the Markdown link text early.
-const escapeTitle = (title) => title.replace(/([[\]\\])/g, '\\$1');
+// The title is plain text, but README.md is Markdown with inline HTML: re-encode
+// &, < and > so tags and comments show as written, and escape Markdown
+// punctuation so brackets, emphasis and code spans stay literal.
+const HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+export const escapeTitle = (title) =>
+  title.replace(/[&<>]/g, (c) => HTML[c]).replace(/([\\`*_[\]])/g, '\\$1');
 
 export function renderList(posts) {
   return posts.map((post) => `- [${escapeTitle(post.title)}](${post.link})`).join('\n');
