@@ -62,13 +62,31 @@ function warn(message) {
   console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : message);
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// The host's bot check is intermittent, so a failed request is tried again after each delay.
+// Resolves to the feed text, or rejects with the last attempt's error.
+export async function fetchFeed(url, { fetch: get = fetch, delays = [30_000, 90_000], log = console.log, wait = sleep } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await get(url, { headers: { 'user-agent': 'recent-writing-sync' } });
+      const text = await res.text();
+      // The host answers some clients with a 202 bot-check page instead of the feed.
+      if (res.status !== 200) throw new Error(`HTTP ${res.status}${text.includes('sgcaptcha') ? ', bot check page' : ''}`);
+      return text;
+    } catch (err) {
+      const delay = delays[attempt - 1];
+      if (delay === undefined) throw err;
+      log(`Feed attempt ${attempt} failed (${err.message}), retrying in ${Math.round(delay / 1000)}s.`);
+      await wait(delay);
+    }
+  }
+}
+
 async function main() {
   let xml;
   try {
-    const res = await fetch(FEED_URL, { headers: { 'user-agent': 'recent-writing-sync' } });
-    xml = await res.text();
-    // The host answers some clients with a 202 bot-check page instead of the feed.
-    if (res.status !== 200) throw new Error(`HTTP ${res.status}${xml.includes('sgcaptcha') ? ', bot check page' : ''}`);
+    xml = await fetchFeed(FEED_URL);
   } catch (err) {
     warn(`Feed unavailable (${err.message}), README left unchanged.`);
     return;
