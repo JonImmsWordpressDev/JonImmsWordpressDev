@@ -31,6 +31,11 @@ test('renderList escapes Markdown punctuation', () => {
   assert.equal(list, '- [Use \\*\\_wpnonce\\* in \\`\\[shortcode\\]\\` \\\\ tips](https://jonimms.com/blog/x/)');
 });
 
+test('renderList escapes tildes so they do not become strikethrough', () => {
+  const list = renderList([{ title: 'Moving ~/.claude to ~/.config: what broke', link: 'https://jonimms.com/blog/z/' }]);
+  assert.equal(list, '- [Moving \\~/.claude to \\~/.config: what broke](https://jonimms.com/blog/z/)');
+});
+
 test('plain titles are unchanged', () => {
   const list = renderList([{ title: "Bare HTML comments in block patterns become Classic blocks", link: 'https://jonimms.com/blog/y/' }]);
   assert.equal(list, '- [Bare HTML comments in block patterns become Classic blocks](https://jonimms.com/blog/y/)');
