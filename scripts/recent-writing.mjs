@@ -41,10 +41,10 @@ export function parseFeed(xml) {
 
 // The title is plain text, but README.md is Markdown with inline HTML: re-encode
 // &, < and > so tags and comments show as written, and escape Markdown
-// punctuation so brackets, emphasis and code spans stay literal.
+// punctuation so brackets, emphasis, strikethrough and code spans stay literal.
 const HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 export const escapeTitle = (title) =>
-  title.replace(/[&<>]/g, (c) => HTML[c]).replace(/([\\`*_[\]])/g, '\\$1');
+  title.replace(/[&<>]/g, (c) => HTML[c]).replace(/([\\`*_[\]~])/g, '\\$1');
 
 export function renderList(posts) {
   return posts.map((post) => `- [${escapeTitle(post.title)}](${post.link})`).join('\n');
