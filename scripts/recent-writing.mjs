@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Rewrites the "Recent writing" list in README.md from the jonimms.com feed.
-// Only the lines between the recent-writing markers change. If the feed fails
-// or has no posts, the README is left as it is.
+// Rewrites the "Recent writing" list in README.md from the jonimms.com feed, and
+// the merged agent PR count from GitHub search. Only the text between each pair
+// of markers changes. If a source fails, its part of the README is left as it is.
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +9,9 @@ const FEED_URL = process.env.FEED_URL || 'https://jonimms.com/feed/';
 const COUNT = 6;
 const START = '<!-- recent-writing:start -->';
 const END = '<!-- recent-writing:end -->';
+const COUNT_START = '<!-- merged-count:start -->';
+const COUNT_END = '<!-- merged-count:end -->';
+const COUNT_QUERY = 'is:pr is:merged label:agent-pr user:JonImmsWordpressDev is:public';
 const README = fileURLToPath(new URL('../README.md', import.meta.url));
 
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -57,6 +60,34 @@ export function replaceBlock(readme, list) {
   return `${readme.slice(0, start + START.length)}\n${list}\n${readme.slice(end)}`;
 }
 
+// "28 December 2026", the style the sentence was written in.
+export const formatDate = (date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Rewrites the merged-count span. The date only moves when the number does, so
+// the daily run commits nothing on days without a newly merged PR.
+export function replaceCount(readme, count, date) {
+  const start = readme.indexOf(COUNT_START);
+  const end = readme.indexOf(COUNT_END);
+  if (start === -1 || end === -1 || end < start) throw new Error('merged-count markers not found in README.md');
+  const current = readme.slice(start + COUNT_START.length, end);
+  if (current.match(/(\d+)\s*$/)?.[1] === String(count)) return readme;
+  const span = `As of ${formatDate(date)} I've merged ${count}`;
+  return `${readme.slice(0, start + COUNT_START.length)}${span}${readme.slice(end)}`;
+}
+
+// Resolves to the number of merged agent PRs in public repos.
+export async function fetchMergedCount({ fetch: get = fetch, token = process.env.GITHUB_TOKEN } = {}) {
+  const url = `https://api.github.com/search/issues?per_page=1&q=${encodeURIComponent(COUNT_QUERY)}`;
+  const headers = { accept: 'application/vnd.github+json', 'user-agent': 'recent-writing-sync' };
+  if (token) headers.authorization = `Bearer ${token}`;
+  const res = await get(url, { headers });
+  if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+  const count = (await res.json()).total_count;
+  if (!Number.isInteger(count) || count <= 0) throw new Error(`unexpected count ${count}`);
+  return count;
+}
+
 // Shows up as an annotation on the workflow run, so a silent no-op is still visible.
 function warn(message) {
   console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : message);
@@ -83,27 +114,41 @@ export async function fetchFeed(url, { fetch: get = fetch, delays = [30_000, 90_
   }
 }
 
-async function main() {
+async function recentWriting(readme) {
   let xml;
   try {
     xml = await fetchFeed(FEED_URL);
   } catch (err) {
-    warn(`Feed unavailable (${err.message}), README left unchanged.`);
-    return;
+    warn(`Feed unavailable (${err.message}), Recent writing left unchanged.`);
+    return readme;
   }
   const posts = parseFeed(xml).slice(0, COUNT);
   if (posts.length === 0) {
-    warn('Feed has no posts, README left unchanged.');
-    return;
+    warn('Feed has no posts, Recent writing left unchanged.');
+    return readme;
   }
-  const readme = await readFile(README, 'utf8');
   const next = replaceBlock(readme, renderList(posts));
-  if (next === readme) {
-    console.log('Recent writing is already up to date.');
-    return;
+  console.log(next === readme ? 'Recent writing is already up to date.' : `Recent writing updated with ${posts.length} posts.`);
+  return next;
+}
+
+async function mergedCount(readme) {
+  let count;
+  try {
+    count = await fetchMergedCount();
+  } catch (err) {
+    warn(`Merged PR count unavailable (${err.message}), count left unchanged.`);
+    return readme;
   }
-  await writeFile(README, next);
-  console.log(`Recent writing updated with ${posts.length} posts.`);
+  const next = replaceCount(readme, count, new Date());
+  console.log(next === readme ? `Merged PR count is already ${count}.` : `Merged PR count updated to ${count}.`);
+  return next;
+}
+
+async function main() {
+  const readme = await readFile(README, 'utf8');
+  const next = await mergedCount(await recentWriting(readme));
+  if (next !== readme) await writeFile(README, next);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
