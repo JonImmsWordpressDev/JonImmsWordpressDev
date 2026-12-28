@@ -22,6 +22,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Test the script
+        run: node --test scripts/recent-writing.test.mjs
+
       - name: Rebuild the list from the jonimms.com feed
         run: node scripts/recent-writing.mjs
 
