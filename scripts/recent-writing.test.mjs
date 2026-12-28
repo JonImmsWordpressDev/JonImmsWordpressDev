@@ -1,7 +1,7 @@
 // Run with: node --test scripts/recent-writing.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchFeed, parseFeed, renderList } from './recent-writing.mjs';
+import { fetchFeed, fetchMergedCount, formatDate, parseFeed, renderList, replaceCount } from './recent-writing.mjs';
 
 const feed = (...titles) =>
   `<rss><channel>${titles
@@ -85,4 +85,51 @@ test('fetchFeed does not wait after a 200', async () => {
   let waited = false;
   await fetchFeed('https://example.test/feed/', { ...quiet, fetch: get, wait: async () => (waited = true) });
   assert.equal(waited, false);
+});
+
+const sentence = (span) => `Intro. <!-- merged-count:start -->${span}<!-- merged-count:end --> of its PRs in my public repos.\n`;
+const dec28 = new Date('2026-12-28T06:17:00Z');
+
+test('formatDate writes the day, month name and year', () => {
+  assert.equal(formatDate(dec28), '28 December 2026');
+  assert.equal(formatDate(new Date('2027-01-05T23:59:00Z')), '5 January 2027');
+});
+
+test('replaceCount rewrites the date and number when the count changed', () => {
+  assert.equal(
+    replaceCount(sentence("As of 24 December 2026 I've merged 324"), 340, dec28),
+    sentence("As of 28 December 2026 I've merged 340"),
+  );
+});
+
+test('replaceCount keeps the old date when the count is the same', () => {
+  const readme = sentence("As of 24 December 2026 I've merged 340");
+  assert.equal(replaceCount(readme, 340, dec28), readme);
+});
+
+test('replaceCount throws without its markers', () => {
+  assert.throws(() => replaceCount('No markers here.', 340, dec28), /merged-count markers not found/);
+});
+
+const jsonResponse = (status, body) => ({ status, json: async () => body });
+
+test('fetchMergedCount reads total_count and sends the token', async () => {
+  let seen;
+  const get = async (url, options) => ((seen = { url, options }), jsonResponse(200, { total_count: 340 }));
+  assert.equal(await fetchMergedCount({ fetch: get, token: 't0k' }), 340);
+  assert.match(seen.url, /^https:\/\/api\.github\.com\/search\/issues\?/);
+  assert.equal(new URL(seen.url).searchParams.get('q'), 'is:pr is:merged label:agent-pr user:JonImmsWordpressDev is:public');
+  assert.equal(seen.options.headers.authorization, 'Bearer t0k');
+});
+
+test('fetchMergedCount works without a token', async () => {
+  let headers;
+  const get = async (url, options) => ((headers = options.headers), jsonResponse(200, { total_count: 7 }));
+  assert.equal(await fetchMergedCount({ fetch: get, token: '' }), 7);
+  assert.equal(headers.authorization, undefined);
+});
+
+test('fetchMergedCount rejects an error status or a zero count', async () => {
+  await assert.rejects(fetchMergedCount({ fetch: async () => jsonResponse(403, {}), token: '' }), { message: 'HTTP 403' });
+  await assert.rejects(fetchMergedCount({ fetch: async () => jsonResponse(200, { total_count: 0 }), token: '' }), /unexpected count 0/);
 });
